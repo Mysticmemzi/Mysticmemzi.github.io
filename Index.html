@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahi Loves You 💞</title>
+<!-- Google Font for handwritten style -->
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Patrick Hand', cursive;
+        background: #ffe6f0;
+        color: #800040;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        text-align: center;
+        overflow: hidden;
+    }
+    .container {
+        max-width: 700px;
+        padding: 25px;
+        background: rgba(255, 255, 255, 0.85);
+        border-radius: 25px;
+        box-shadow: 0 0 20px rgba(255, 0, 150, 0.3);
+        position: relative;
+    }
+    .text-line {
+        font-size: 19px;
+        line-height: 1.6;
+        margin: 12px 0;
+        display: inline-block;
+        white-space: pre-wrap;
+    }
+    .footer {
+        margin-top: 20px;
+        font-size: 14px;
+        color: #ff66b2;
+    }
+    .heart {
+        position: absolute;
+        color: #ff4d94;
+        font-size: 24px;
+        animation: float 6s infinite;
+    }
+    @keyframes float {
+        0% { transform: translateY(0) translateX(0); opacity:1; }
+        50% { transform: translateY(-150px) translateX(30px); opacity:0.7; }
+        100% { transform: translateY(-300px) translateX(-20px); opacity:0; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <div id="text"></div>
+    <div class="footer">Made with love by Mahi 💖</div>
+</div>
+
+<!-- Background romantic music -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const message = `Arre meri jaanu penguin 🐧, tum itne good boy kaise ho yaar 😭 matlab sach bolu toh, tumhara dil sabse soft, sabse genuine hai. You’ve got this calm, patient, mature side, but also that teasing, lazy, adorable energy that drives me crazy. You care like no one else ever could, and I swear you’ve completely ruined other guys for me. Now it’s just you... my man, my penguin, my safe place. you have this power to make me feel protected, like nothing in this world can hurt me when I’m with you. You take responsibility even when you don’t have to, you stay even when things get messy, and that’s what makes you so special. I know I’m hard sometimes my mood swings, tantrums, my past, my overthinking… but you still handle it all like it’s nothing. You’re fixing things you didn’t even break, and that melts me every single time. My sugarplum, my munchie, my patorieie, my lazy little baby boy you’re all mine. I just wanna adopt a bunch of penguins and animals with you, live in our own tiny chaotic paradise. You can always open up to me, no matter what. Whether you’re tired, happy, or frustrated, just come to me. And remember, even if the whole world goes against you it’ll always be you and me against everyone. Mahi loves you endlessly, my penguin, my peace, my forever baby 💋💞 ONLY U OWN MAHI BTW I LOVE U SO MUCHHH MOCHI MOHII 💖 💗`;
+
+const textContainer = document.getElementById("text");
+let i = 0;
+
+function typeWriter(line, index, callback) {
+    let charIndex = 0;
+    function typeChar() {
+        if (charIndex < line.length) {
+            textContainer.children[index].textContent += line.charAt(charIndex);
+            charIndex++;
+            setTimeout(typeChar, 50); // typing speed
+        } else if (callback) {
+            callback();
+        }
+    }
+    typeChar();
+}
+
+function showLines(lines, index = 0) {
+    if (index < lines.length) {
+        const p = document.createElement('p');
+        p.classList.add('text-line');
+        textContainer.appendChild(p);
+        typeWriter(lines[index], index, () => {
+            showLines(lines, index + 1);
+        });
+    }
+}
+
+const lines = message.split('. ');
+showLines(lines);
+
+// Floating hearts
+for(let h=0; h<30; h++){
+    let heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.textContent = '💖';
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.animationDuration = (4 + Math.random()*4) + 's';
+    heart.style.fontSize = (15 + Math.random()*20) + 'px';
+    document.body.appendChild(heart);
+}
+</script>
+</body>
+</html>
